@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b13">
+<title>J.A.R.V.I.S. — Medical Alert</title>
+<style>
+:root{--bg:#03070d;--panel:#071522;--cyan:#56dfff;--blue:#168dff;--dim:#79aabd;--line:#14506c;--white:#e9f8ff;--red:#ff5364;--amber:#ffc45c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#0c2940 0,#06111d 38%,#02050a 78%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;letter-spacing:.04em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(77,196,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(77,196,255,.13) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.wrap{width:min(920px,94%);margin:auto;padding:28px 0 38px;position:relative}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;color:var(--dim);font-size:11px;letter-spacing:.2em}
+.status{color:var(--cyan);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(30px,6vw,54px);font-weight:300;letter-spacing:.18em;margin:30px 0 5px;text-align:center;text-shadow:0 0 20px #168dff88}
+.sub{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.25em;margin-bottom:25px}
+.reactor{width:132px;height:132px;margin:0 auto 22px;border-radius:50%;border:1px solid #3bcaff;display:grid;place-items:center;position:relative;box-shadow:0 0 16px #168dff66,inset 0 0 20px #168dff33}
+.reactor:before,.reactor:after{content:"";position:absolute;border:1px dashed #3bcaff88;border-radius:50%;inset:9px;animation:spin 18s linear infinite}
+.reactor:after{inset:19px;border-style:solid;border-color:#168dff88;animation-direction:reverse;animation-duration:12s}
+.core{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#eaffff 0,#65dcff 24%,#168dff 58%,#06375d 78%);box-shadow:0 0 18px #56dfff,0 0 42px #168dff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.panel{background:linear-gradient(135deg,#0a1b2aee,#050d17ee);border:1px solid var(--line);box-shadow:0 0 22px #006da522,inset 0 0 24px #168dff0b;padding:20px;margin:14px 0;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px))}
+.panel h2{font-size:13px;letter-spacing:.2em;color:var(--cyan);font-weight:500;margin:0 0 13px}
+.lead{font-size:clamp(18px,3.6vw,25px);line-height:1.45;letter-spacing:.025em;margin:0}
+.small{font-size:13px;line-height:1.65;color:#b4d2df;letter-spacing:.025em}
+.alert{border-color:#a33b4b;box-shadow:0 0 22px #ff536422,inset 0 0 20px #ff53640b}
+.alert h2{color:#ff7a87}
+.alert .lead{font-weight:700}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{border:1px solid #17445d;background:#06111c;padding:15px}
+.num{font-size:11px;color:var(--cyan);letter-spacing:.2em;margin-bottom:8px}
+.step p{margin:0;font-size:14px;line-height:1.55;letter-spacing:.02em}
+.warning{color:#ffd1d5;font-weight:bold}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px}
+button,.call{border:1px solid var(--cyan);background:#08243a;color:#dff9ff;padding:13px 17px;font-size:11px;letter-spacing:.16em;text-decoration:none;cursor:pointer;box-shadow:0 0 14px #168dff30}
+button:hover,.call:hover{background:#0d3857}
+.call{border-color:var(--red);background:#35101a;color:#fff}
+.footer{text-align:center;color:#668da1;font-size:10px;line-height:1.7;margin-top:22px;letter-spacing:.12em}
+a{color:var(--cyan)}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.top{font-size:9px}.panel{padding:16px}.wrap{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>STARK INDUSTRIES // PERSONAL SYSTEM</span><span class="status"><i class="dot"></i> MEDICAL ALERT ACTIVE</span></div>
+  <h1>J.A.R.V.I.S.</h1>
+  <div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM // EMERGENCY PROFILE</div>
+  <div class="reactor" aria-label="Blue illuminated reactor graphic"><div class="core"></div></div>
+
+  <section class="panel">
+    <h2>MEDICAL IDENTIFICATION</h2>
+    <p class="lead">This individual is prone to low blood sugar (hypoglycemia).</p>
+    <p class="small">If I appear confused, unusually weak, shaky, sweaty, disoriented, or unresponsive, consider a low blood sugar emergency. Please assist me and do not leave me alone.</p>
+  </section>
+
+  <section class="panel alert">
+    <h2>PRIORITY ONE // IF I AM UNCONSCIOUS OR CANNOT SWALLOW</h2>
+    <p class="lead">Do not give me food, candy, liquid, or glucose by mouth. I could choke.</p>
+    <p class="small">Call 911 immediately. If my prescribed glucagon is available, administer it according to its instructions. Place me on my side if I am unconscious and breathing. Stay with me and monitor my breathing. Do not delay emergency help to look for a glucose meter.</p>
+    <div class="actions"><a class="call" href="tel:911">CALL 911</a></div>
+  </section>
+
+  <section class="panel">
+    <h2>PRIORITY TWO // IF I AM AWAKE AND CAN SWALLOW SAFELY</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01 // CHECK</div><p>Check my blood glucose with my meter or continuous glucose monitor, if available.</p></div>
+      <div class="step"><div class="num">02 // TREAT</div><p>If low, give me 15 grams of fast-acting sugar, such as glucose tablets or 4 oz (½ cup) of regular juice or non-diet soda.</p></div>
+      <div class="step"><div class="num">03 // WAIT</div><p>Wait 15 minutes, then check my blood glucose again. If it is still below 70 mg/dL, repeat the 15-gram treatment.</p></div>
+      <div class="step"><div class="num">04 // STAY</div><p>Stay with me until I have recovered. If I worsen, cannot swallow safely, or do not improve, call 911.</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>J.A.R.V.I.S. // VOICE BRIEFING</h2>
+    <p class="small" id="spoken">“A medical advisory. This individual is prone to low blood sugar. If he is conscious and able to swallow, provide fast-acting sugar. If he is unconscious or unable to swallow, do not administer anything by mouth. Contact emergency services immediately. If prescribed glucagon is available, use it as directed.”</p>
+    <div class="actions"><button type="button" id="speak">▶ PLAY J.A.R.V.I.S. BRIEFING</button><button type="button" id="stop">■ STOP AUDIO</button></div>
+  </section>
+
+  <div class="footer">PERSONAL EMERGENCY INFORMATION // NOT A SUBSTITUTE FOR EMERGENCY MEDICAL CARE<br>
+  Follow my clinician's individualized emergency plan and the instructions supplied with any glucagon device.<br>
+  Guidance: <a href="https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/severe" target="_blank" rel="noopener">American Diabetes Association</a> · <a href="https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html" target="_blank" rel="noopener">CDC</a>
+  </div>
+</main>
+<script>
+const briefing = document.getElementById('spoken').textContent.replace(/[“”]/g,'').trim();
+document.getElementById('speak').addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) { alert('Speech playback is not supported by this browser.'); return; }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(briefing);
+  utterance.rate = 0.88; utterance.pitch = 0.82; utterance.volume = 1;
+  window.speechSynthesis.speak(utterance);
+});
+document.getElementById('stop').addEventListener('click', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+</script>
+</body>
+</html>
